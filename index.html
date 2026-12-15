@@ -200,12 +200,16 @@ const CATS=[
 ];
 // id, cat, faixa, nome curto, detalhe, preço, loja, url, observação, área
 const P=[
-["CEL-1","cel","Básico","Galaxy A37","8 GB / 256 GB",1999,"Samsung","https://shop.samsung.com/br/galaxy-a37-256gb/p?idsku=14334","Giroscópio físico, BLE, 6 anos de atualização. Preço de referência: Magalu."],
-["CEL-2","cel","Custo-benefício","Galaxy A57","8 GB / 256 GB",2554.44,"Samsung","https://shop.samsung.com/br/galaxy-a57-256gb/p","Melhor equilíbrio da Samsung. No Pix, cerca de R$ 2.299 no Magalu."],
-["CEL-3","cel","Custo-benefício","Redmi Note 15 Pro","8 GB / 256 GB",2124.99,"Xiaomi","https://www.mi.com/br/redmi-note-15-pro-5g/","Preço da versão global, vendida por parceiro do Magalu. A versão oficial brasileira custa bem mais."],
-["CEL-4","cel","Intermediário","Galaxy S26","12 GB / 256 GB",4299,"Samsung","https://www.samsung.com/br/smartphones/galaxy-s26/","Preço oscila muito (R$ 3.800 a 8.300). Referência: Amazon."],
-["CEL-5","cel","Intermediário","Poco X8 Pro","8 GB / 256 GB",2549.15,"KaBuM!","https://www.kabum.com.br/produto/1077698/smartphone-poco-x8-pro-8gb-ram-256gb-dual-sim-bateria-6500mah-preto","Muito potente pelo preço, mas é versão global. Preço de referência: Magalu (no Pix); confirme o valor na KaBuM!. A versão oficial brasileira (12 GB / 512 GB) custa R$ 6.999."],
-["CEL-6","cel","Top de linha","Galaxy S26 Ultra","12 GB / 256 GB",6652.59,"Samsung","https://www.samsung.com/br/smartphones/galaxy-s26-ultra/","Aparelho de referência do lab: câmera para análise de movimento e S Pen. Referência: Buscapé."],
+["CEL-1","cel","Básico","Galaxy A07","8 GB / 256 GB · Helio G99 · 4G",949.05,"Samsung","https://www.samsung.com/br/smartphones/galaxy-a/galaxy-a07-green-256gb-sm-a075mzgizto","Atenção: as fichas técnicas não confirmam giroscópio físico; confira antes de usar para coleta com IMU. Sem NFC. Preço de referência: Magazine Luiza (via Zoom), 03/12/2026."],
+["CEL-2","cel","Básico","Moto G35","4 GB / 128 GB · Unisoc T760 · 5G",829,"KaBuM!","https://www.kabum.com.br/produto/643126/smartphone-motorola-moto-g35-5g-256gb-cinza-12gb-ram-boost-camera-50-mp-selfie-16mp-e-tela-6-7-android-14","Tem giroscópio e NFC, mas só recebe atualização até o Android 15 no Brasil. Preço da versão 128 GB na Amazon; o link leva à versão 256 GB."],
+["CEL-3","cel","Básico","Galaxy A17 4G","4 GB / 128 GB · Helio G99 · AMOLED",949.05,"Samsung","https://www.samsung.com/br/smartphones/galaxy-a/galaxy-a17-gray-128gb-sm-a175fzafzto/","Giroscópio, NFC e até 6 atualizações do Android. Preço de referência: Amazon, no Pix."],
+["CEL-4","cel","Básico","Galaxy A17 5G","4 GB / 128 GB · Exynos 1330 · AMOLED",1098.99,"Samsung","https://www.samsung.com/br/smartphones/galaxy-a/galaxy-a17-5g-blue-128gb-sm-a176bzbozto","Giroscópio, NFC, 5G e até 6 atualizações do Android. Preço de referência: Amazon."],
+["CEL-5","cel","Básico","Galaxy A37","8 GB / 256 GB",1999,"Samsung","https://shop.samsung.com/br/galaxy-a37-256gb/p?idsku=14334","Giroscópio físico, BLE, 6 anos de atualização. Preço de referência: Magalu."],
+["CEL-6","cel","Custo-benefício","Galaxy A57","8 GB / 256 GB",2554.44,"Samsung","https://shop.samsung.com/br/galaxy-a57-256gb/p","Melhor equilíbrio da Samsung. No Pix, cerca de R$ 2.299 no Magalu."],
+["CEL-7","cel","Custo-benefício","Redmi Note 15 Pro","8 GB / 256 GB",2124.99,"Xiaomi","https://www.mi.com/br/redmi-note-15-pro-5g/","Preço da versão global, vendida por parceiro do Magalu. A versão oficial brasileira custa bem mais."],
+["CEL-8","cel","Intermediário","Galaxy S26","12 GB / 256 GB",4299,"Samsung","https://www.samsung.com/br/smartphones/galaxy-s26/","Preço oscila muito (R$ 3.800 a 8.300). Referência: Amazon."],
+["CEL-9","cel","Intermediário","Poco X8 Pro","8 GB / 256 GB",2549.15,"KaBuM!","https://www.kabum.com.br/produto/1077698/smartphone-poco-x8-pro-8gb-ram-256gb-dual-sim-bateria-6500mah-preto","Muito potente pelo preço, mas é versão global. Preço de referência: Magalu (no Pix); confirme o valor na KaBuM!. A versão oficial brasileira (12 GB / 512 GB) custa R$ 6.999."],
+["CEL-10","cel","Top de linha","Galaxy S26 Ultra","12 GB / 256 GB",6652.59,"Samsung","https://www.samsung.com/br/smartphones/galaxy-s26-ultra/","Aparelho de referência do lab: câmera para análise de movimento e S Pen. Referência: Buscapé."],
 ["NB-1","nb","Básico","IdeaPad Slim 3","Ryzen 7 7735HS, 16 GB, SSD 512 GB, Linux",3999,"KaBuM!","https://www.kabum.com.br/produto/955187/notebook-lenovo-ideapad-slim-3-amd-ryzen-7-7735hs-16gb-ram-amd-radeon-graphics-ssd-512gb-15-3-wuxga-linux-luna-grey-83mms00000","Sem placa NVIDIA: atende apps, Python e escrita."],
 ["NB-2","nb","Custo-benefício","Lenovo LOQ","i5-13450HX, 16 GB, SSD 512 GB, RTX 5050",6535.14,"KaBuM!","https://www.kabum.com.br/produto/1059464/notebook-gamer-lenovo-loq-essential-intel-core-i5-13450hx-16gb-512gb-ssd-rtx-5050-15-6-144hz-windows-11-83ux000abo","Entrada para Unity, CUDA e modelagem 3D. Ideal ampliar para 32 GB de RAM."],
 ["NB-3","nb","Intermediário","Legion 5i RTX 5060","Core Ultra 7 255HX, 16 GB, SSD 1 TB",12370.32,"KaBuM!","https://www.kabum.com.br/produto/953558/notebook-gamer-lenovo-legion-5i-intel-core-ultra-7-255hx-16gb-1tb-ssd-rtx-5060-windows-11-15-1-83n20000bo-eclipse-black","Ideal ampliar para 32 GB de RAM."],
@@ -227,7 +231,7 @@ const P=[
 ["ACE-6","ace","Top de linha","Intelbras SS 3542 MF W","facial + digital + cartão + QR",2935,"KaBuM!","https://www.kabum.com.br/produto/644593/controlador-de-acesso-facial-ss-3542-mf-w-intelbras-c-biometria-digital-e-acesso-qr-code","Todas as formas de acesso, uso externo. Itens de instalação à parte."],
 ["ACE-7","ace","Top de linha","Control iD iDFace Max","facial + cartão",2057.4,"Ponto Frio","https://www.pontofrio.com.br/terminal-de-acesso-modelo-idface-max-marca-control-id/p/1572503216","Leitura rápida, tela maior, software iDSecure. Itens de instalação à parte."]
 ];
-const KEY="nta-compras-v2";
+const KEY="nta-compras-v3";
 let sel={};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==="object")sel=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}};
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
