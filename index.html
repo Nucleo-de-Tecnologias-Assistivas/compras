@@ -163,10 +163,11 @@ td a{color:#1d3f7a;font-weight:700}
 .rb.p{background:#1d3f7a;color:#fff;border-color:#1d3f7a}
 .msg{color:var(--mute);font-size:14px;margin:10px 0 0}
 .none{color:var(--mute);padding:20px 0}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #eee}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #eee}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack tr{position:relative}.stack td.del{position:absolute;top:8px;right:0;padding:0;width:auto}.stack td.del::before{content:none}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
 td:first-child{white-space:nowrap}
+.rm{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;color:#8a1c1c;font-size:20px;line-height:1;cursor:pointer}.rm:hover,.rm:focus-visible{background:#fde8e8;border-color:#e3a5a5;outline:none}td.del,th.del{width:44px;text-align:center}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @page{size:A4;margin:12mm}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important}body>*:not(dialog){display:none!important}dialog{position:static;inset:auto;margin:0;box-shadow:none;border-radius:0;width:100%;max-width:none;max-height:none;overflow:visible;background:#fff}dialog::backdrop{display:none}.rep{padding:0}.racts,.close{display:none}.scroll{overflow:visible}.grand{margin:12px 0}.rh h2{font-size:30px}table{font-size:12.5px}th{font-size:11px}td{padding:8px 6px}tr{break-inside:avoid;page-break-inside:avoid}thead{display:table-header-group}.stack thead{display:table-header-group}.stack tr{display:table-row}.stack td{display:table-cell;padding:8px 6px;border-bottom:1px solid #eee}.stack td::before{content:none}td a::after{content:""}.msg{font-size:11px}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important}body>*:not(dialog){display:none!important}dialog{position:static;inset:auto;margin:0;box-shadow:none;border-radius:0;width:100%;max-width:none;max-height:none;overflow:visible;background:#fff}dialog::backdrop{display:none}.rep{padding:0}.racts,.close,.del{display:none!important}.scroll{overflow:visible}.grand{margin:12px 0}.rh h2{font-size:30px}table{font-size:12.5px}th{font-size:11px}td{padding:8px 6px}tr{break-inside:avoid;page-break-inside:avoid}thead{display:table-header-group}.stack thead{display:table-header-group}.stack tr{display:table-row}.stack td{display:table-cell;padding:8px 6px;border-bottom:1px solid #eee}.stack td::before{content:none}td a::after{content:""}.msg{font-size:11px}}
 </style>
 <dialog id="report" aria-labelledby="repTitle">
  <div class="rep">
@@ -176,7 +177,7 @@ td:first-child{white-space:nowrap}
   </div>
   <div class="grand"><span id="repCount"></span><strong id="repTotal"></strong></div>
   <div class="sums" id="repSums"></div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Modelo</th><th class="r">Qtd.</th><th class="r">Unitário</th><th class="r">Subtotal</th><th>Onde comprar</th></tr></thead><tbody id="repRows"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Modelo</th><th class="r">Qtd.</th><th class="r">Unitário</th><th class="r">Subtotal</th><th>Onde comprar</th><th class="del"><span class="sr">Remover</span></th></tr></thead><tbody id="repRows"></tbody></table></div>
   <div class="racts">
    <button class="rb p" id="copyRep">Copiar relatório</button>
    <button class="rb" id="printRep">Imprimir / salvar PDF</button>
@@ -289,7 +290,7 @@ function report(){
  $("repCount").textContent=n?`${n} ${n>1?"itens":"item"} escolhido${n>1?"s":""}`:"Nenhum item escolhido";
  $("repTotal").textContent=brl(t);
  $("repSums").innerHTML=CATS.map(c=>{const s=ch.filter(p=>p[1]===c.id).reduce((a,p)=>a+p[5]*sel[p[0]],0);return`<div style="background:${c.soft}"><small>${esc(c.t)}</small><b>${esc(brl(s))}</b></div>`}).join("");
- $("repRows").innerHTML=ch.length?ch.map(p=>{const c=CATS.find(x=>x.id===p[1]);return`<tr><td><span class="cat-dot" style="background:${c.deep}"></span>${esc(p[0])}</td><td><b>${esc(p[3])}</b><br><span style="color:#4a5468">${esc(p[4])}</span></td><td class="r">${sel[p[0]]}</td><td class="r">${esc(brl(p[5]))}</td><td class="r"><b>${esc(brl(p[5]*sel[p[0]]))}</b></td><td><a href="${esc(p[7])}" target="_blank" rel="noopener">${esc(p[6])} ↗</a></td></tr>`}).join(""):`<tr><td colspan="6" class="none">Escolha os modelos e clique em Adicionar.</td></tr>`;
+ $("repRows").innerHTML=ch.length?ch.map(p=>{const c=CATS.find(x=>x.id===p[1]);return`<tr><td data-l="Item"><span class="cat-dot" style="background:${c.deep}"></span>${esc(p[0])}</td><td data-l="Modelo"><b>${esc(p[3])}</b><br><span style="color:#4a5468">${esc(p[4])}</span></td><td class="r" data-l="Qtd.">${sel[p[0]]}</td><td class="r" data-l="Unitário">${esc(brl(p[5]))}</td><td class="r" data-l="Subtotal"><b>${esc(brl(p[5]*sel[p[0]]))}</b></td><td data-l="Onde comprar"><a href="${esc(p[7])}" target="_blank" rel="noopener">${esc(p[6])} ↗</a></td><td class="del"><button class="rm" data-rm="${esc(p[0])}" aria-label="Remover ${esc(p[3])}" title="Remover">×</button></td></tr>`}).join(""):`<tr><td colspan="7" class="none">Escolha os modelos e clique em Adicionar.</td></tr>`;
  const d=$("report");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}
 }
 document.addEventListener("click",e=>{
@@ -302,6 +303,7 @@ $("minus").onclick=()=>{qty=Math.max(0,qty-1);if(!qty){const id=pick[CATS[ci].id
 $("plus").onclick=()=>{qty=Math.min(99,qty+1);drawOpts()};
 $("add").onclick=()=>{sel[pick[CATS[ci].id]]=qty;save();totals();drawOpts()};
 $("finish").onclick=report;$("topBtn").onclick=report;
+$("repRows").addEventListener("click",e=>{const b=e.target.closest(".rm");if(!b)return;delete sel[b.dataset.rm];save();totals();drawOpts();report();const f=document.querySelector("#repRows .rm")||$("closeRep");f.focus();$("repMsg").textContent="Item removido."});
 $("closeRep").onclick=()=>$("report").close();
 $("clearRep").onclick=()=>{sel={};save();report();drawOpts()};
 $("printRep").onclick=()=>{try{window.print()}catch(e){$("repMsg").textContent="A impressão não está disponível nesta visualização. Abra pelo link do GitHub para imprimir."}};
