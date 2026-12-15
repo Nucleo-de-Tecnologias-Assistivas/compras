@@ -28,10 +28,31 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 .rlogo{display:block;height:52px;width:auto;margin-bottom:14px}
 .pill{flex:none;background:var(--dark);color:#fff;border:0;border-radius:999px;padding:8px 10px 8px 16px;font-weight:800;display:flex;align-items:center;gap:10px;min-height:44px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .pill b{background:#fff;color:var(--dark);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+
+/* cabeçalho com categorias e finalizar */
+header{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;position:sticky!important;top:0;background:var(--bg);transition:background .4s}
+nav.cats{justify-content:center;justify-self:center;margin:0}
+header .bar{min-width:320px;padding:12px 20px;font-size:16px;border-radius:16px;gap:20px}
+.badge[hidden]{display:none}
+@media(max-width:1180px){
+ header{grid-template-columns:1fr auto;grid-template-areas:"brand bar" "nav nav";row-gap:8px}
+ header .brand{grid-area:brand} nav.cats{grid-area:nav} header .bar{grid-area:bar}
+}
+@media(max-width:680px){
+ header .bar{min-width:0;flex-direction:column;align-items:flex-end;gap:0;padding:8px 14px;font-size:16px;line-height:1.2}
+ header .bar #barTxt{font-size:12px;font-weight:700;opacity:.85}
+ nav.cats .th{width:48px;height:48px}nav.cats .arrow{width:40px;height:40px}
+ .stage{padding-bottom:24px}
+}
 </style>
 <header>
  <div class="brand"><img class="logo" src="logo.svg" alt="NTA – Núcleo de Tecnologia Assistiva"><small>Lista de compras · preços de dez/2026</small></div>
- <button class="pill" id="topBtn">Relatório <b id="count">0</b></button>
+ <nav class="thumbs cats" aria-label="Categorias">
+  <button class="arrow" id="prev" aria-label="Categoria anterior">‹</button>
+  <div class="thumbs" id="thumbs"></div>
+  <button class="arrow" id="next" aria-label="Próxima categoria">›</button>
+ </nav>
+ <button class="bar" id="finish" aria-label="Abrir relatório e finalizar"><span id="barTxt">Nenhum item · Finalizar</span><span id="barVal">R$ 0,00</span></button>
 </header>
 
 <style>
@@ -56,22 +77,11 @@ h1{font:italic 700 clamp(40px,4.4vw,68px)/1.02 Fraunces,serif;overflow-wrap:brea
  <div class="grid">
   <div class="left">
   <section>
-   <div class="idx" id="idx"></div>
    <span class="badge" id="badge">★ RECOMENDADO</span>
    <h1 id="title"></h1>
    <p class="desc" id="desc"></p>
    <div class="tags" id="tags"></div>
   </section>
-  <div class="lfoot">
- <nav class="thumbs" aria-label="Categorias">
-  <button class="arrow" id="prev" aria-label="Categoria anterior">‹</button>
-  <div class="thumbs" id="thumbs"></div>
-  <button class="arrow" id="next" aria-label="Próxima categoria">›</button>
- </nav>
-  <div class="bottom">
- <button class="bar" id="finish"><span id="barTxt">Nenhum item · Finalizar</span><span id="barVal">R$ 0,00</span></button>
-</div>
-  </div>
   </div>
   <div class="art" id="art"></div>
 
@@ -133,13 +143,13 @@ nav.thumbs{position:relative;justify-content:center;margin-top:28px}
  .logo{height:66px}
  .stage{flex:1;min-height:0;padding:6px max(3vw,16px) 18px;overflow:hidden}
  .grid{height:100%;padding-top:0;align-items:stretch;max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
- .left{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:0}
+ .left{display:flex;flex-direction:column;justify-content:center;min-height:0}
  .lfoot{display:flex;flex-direction:column;gap:14px}
  nav.thumbs{margin-top:0;justify-content:flex-start}
  .bottom{position:static;padding:0;display:block;pointer-events:auto}
  .bar{width:100%;min-width:0}
  .art{align-self:center;min-height:0}
- .art figure{max-width:min(520px,calc(100dvh - 200px))}
+ .art figure{max-width:min(600px,calc(100dvh - 150px))}
  .panel{align-self:center;max-height:100%;overflow:auto;padding:18px 20px}
  .opts{gap:8px;padding-top:10px}
  .opt{padding:9px 8px;min-height:56px}
@@ -178,6 +188,22 @@ nav.thumbs{position:relative;justify-content:center;margin-top:28px}
  .arrow{width:42px;height:42px}
  .bar{padding:12px 18px;font-size:17px}
 }
+
+@media (min-width:1001px) and (min-height:860px){
+ .panel{padding:24px 26px}
+ .opts{gap:10px;padding-top:14px}
+ .opt{padding:13px 10px}
+ .opt.has-rec{padding-top:17px}
+ .opt strong{font-size:16px}
+ .opt small{font-size:14px}
+ .info{font-size:14.5px;padding:12px 14px;margin:14px 0}
+ .add{min-height:58px}
+ .add #addVal{font-size:20px}
+ h1{font-size:clamp(48px,4.4vw,76px)}
+ .desc{font-size:20px}
+ .tag{font-size:14px;padding:6px 14px}
+ .badge{font-size:14px}
+}
 @media(max-width:1000px){
  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .grid section{grid-column:1/-1}
@@ -192,7 +218,7 @@ nav.thumbs{position:relative;justify-content:center;margin-top:28px}
  .bottom{align-items:stretch;background:linear-gradient(transparent,var(--bg) 40%)}
  .thumbs{justify-content:center}
  .bar{min-width:0}
- .stage{padding-bottom:110px}
+ .stage{padding-bottom:24px}
 }
 </style>
 
@@ -311,7 +337,6 @@ function show(){
  const r=document.documentElement.style;
  r.setProperty("--bg",c.bg);r.setProperty("--soft",c.soft);r.setProperty("--deep",c.deep);r.setProperty("--word",c.wd);
  
- $("idx").textContent=`0${ci+1} / 0${CATS.length}`;
  $("title").textContent=c.t;$("ptitle").textContent=c.t;
  $("desc").textContent=c.d;
  const min=Math.min(...list.map(p=>p[5]));
@@ -323,7 +348,7 @@ function show(){
 function drawOpts(){
  const c=CATS[ci],list=items(ci),p=P.find(x=>x[0]===pick[c.id]);
  $("opts").innerHTML=list.map(x=>`<button class="opt${REC.has(x[0])?" has-rec":""}" data-id="${esc(x[0])}" aria-pressed="${x[0]===p[0]}">${REC.has(x[0])?'<span class="rec">★ RECOMENDADO</span>':""}${sel[x[0]]?`<span class="n">${sel[x[0]]}</span>`:""}<strong>${esc(x[3])}</strong><small><span class="pr">${esc(brl(x[5]))}</span><span class="fx">${esc(x[2])}</span></small></button>`).join("");
- $("badge").style.visibility=REC.has(p[0])?"visible":"hidden";
+ $("badge").hidden=!REC.has(p[0]);
  $("info").innerHTML=`<b>${esc(p[0])} · ${esc(p[3])}</b> — ${esc(p[4])}${p[9]?`<br><b>Área de impressão:</b> ${esc(p[9])}`:""}<br>${esc(p[8])}<br><a href="${esc(p[7])}" target="_blank" rel="noopener">Ver na ${esc(p[6])} ↗</a>`;
  drawArt(p);
  $("qty").textContent=qty;
@@ -342,7 +367,6 @@ function drawArt(p,force){
 }
 function totals(){
  const ch=P.filter(p=>sel[p[0]]>0),n=ch.reduce((s,p)=>s+sel[p[0]],0),t=ch.reduce((s,p)=>s+p[5]*sel[p[0]],0);
- $("count").textContent=n;
  $("barTxt").textContent=n?`${n} ${n>1?"itens":"item"} · Finalizar`:"Nenhum item · Finalizar";
  $("barVal").textContent=brl(t);
  return{ch,n,t};
@@ -364,7 +388,7 @@ $("next").onclick=()=>{ci=(ci+1)%CATS.length;show()};
 $("minus").onclick=()=>{qty=Math.max(0,qty-1);if(!qty){const id=pick[CATS[ci].id];delete sel[id];save();totals();qty=1}drawOpts()};
 $("plus").onclick=()=>{qty=Math.min(99,qty+1);drawOpts()};
 $("add").onclick=()=>{sel[pick[CATS[ci].id]]=qty;save();totals();drawOpts()};
-$("finish").onclick=report;$("topBtn").onclick=report;
+$("finish").onclick=report;
 $("repRows").addEventListener("click",e=>{const q=e.target.closest(".qb");if(q){const id=q.dataset.id,n=Math.min(99,Math.max(1,(sel[id]||1)+ +q.dataset.d));sel[id]=n;save();totals();if(pick[CATS[ci].id]===id)qty=n;drawOpts();report();const f=document.querySelector(`#repRows .qb[data-id="${id}"][data-d="${q.dataset.d}"]`);(f&&!f.disabled?f:document.querySelector(`#repRows .qb[data-id="${id}"]:not(:disabled)`))?.focus();$("repMsg").textContent="Quantidade atualizada.";return}const b=e.target.closest(".rm");if(!b)return;delete sel[b.dataset.rm];save();totals();drawOpts();report();const f=document.querySelector("#repRows .rm")||$("closeRep");f.focus();$("repMsg").textContent="Item removido."});
 $("closeRep").onclick=()=>$("report").close();
 $("clearRep").onclick=()=>{sel={};save();report();drawOpts()};
