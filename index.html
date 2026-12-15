@@ -24,20 +24,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--deep);outline-offse
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);position:relative;z-index:2}
 .brand{font-weight:800;line-height:1.15}
 .brand small{display:block;font-weight:500;color:var(--mute);font-size:14px;margin-top:4px}
-.logo{display:block;height:68px;width:auto}
+.logo{display:block;height:84px;width:auto}
 .rlogo{display:block;height:52px;width:auto;margin-bottom:14px}
 .pill{flex:none;background:var(--dark);color:#fff;border:0;border-radius:999px;padding:8px 10px 8px 16px;font-weight:800;display:flex;align-items:center;gap:10px;min-height:44px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .pill b{background:#fff;color:var(--dark);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
 
 /* cabeçalho com categorias e finalizar */
-header{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;position:sticky!important;top:0;background:var(--bg);transition:background .4s}
-nav.cats{justify-content:center;justify-self:center;margin:0}
+header{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:16px;position:sticky!important;top:0;background:var(--bg);transition:background .4s}
+nav.cats{justify-content:center;margin:0}
+.artcol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,22px);min-height:0}
+.artcol .art{width:100%}
 header .bar{min-width:320px;padding:12px 20px;font-size:16px;border-radius:16px;gap:20px}
 .badge[hidden]{display:none}
-@media(max-width:1180px){
- header{grid-template-columns:1fr auto;grid-template-areas:"brand bar" "nav nav";row-gap:8px}
- header .brand{grid-area:brand} nav.cats{grid-area:nav} header .bar{grid-area:bar}
-}
+
 @media(max-width:680px){
  header .bar{min-width:0;flex-direction:column;align-items:flex-end;gap:0;padding:8px 14px;font-size:16px;line-height:1.2}
  header .bar #barTxt{font-size:12px;font-weight:700;opacity:.85}
@@ -47,11 +46,6 @@ header .bar{min-width:320px;padding:12px 20px;font-size:16px;border-radius:16px;
 </style>
 <header>
  <div class="brand"><img class="logo" src="logo.svg" alt="NTA – Núcleo de Tecnologia Assistiva"><small>Lista de compras · preços de dez/2026</small></div>
- <nav class="thumbs cats" aria-label="Categorias">
-  <button class="arrow" id="prev" aria-label="Categoria anterior">‹</button>
-  <div class="thumbs" id="thumbs"></div>
-  <button class="arrow" id="next" aria-label="Próxima categoria">›</button>
- </nav>
  <button class="bar" id="finish" aria-label="Abrir relatório e finalizar"><span id="barTxt">Nenhum item · Finalizar</span><span id="barVal">R$ 0,00</span></button>
 </header>
 
@@ -83,7 +77,14 @@ h1{font:italic 700 clamp(40px,4.4vw,68px)/1.02 Fraunces,serif;overflow-wrap:brea
    <div class="tags" id="tags"></div>
   </section>
   </div>
+  <div class="artcol">
   <div class="art" id="art"></div>
+ <nav class="thumbs cats" aria-label="Categorias">
+  <button class="arrow" id="prev" aria-label="Categoria anterior">‹</button>
+  <div class="thumbs" id="thumbs"></div>
+  <button class="arrow" id="next" aria-label="Próxima categoria">›</button>
+ </nav>
+  </div>
 
 <style>
 .panel{background:var(--panel);border:1px solid rgba(255,255,255,.7);border-radius:28px;padding:22px;backdrop-filter:blur(6px)}
@@ -140,7 +141,7 @@ nav.thumbs{position:relative;justify-content:center;margin-top:28px}
  html,body{height:100%}
  body{display:flex;flex-direction:column;overflow:hidden}
  header{flex:none;padding:10px max(3vw,16px)}
- .logo{height:66px}
+ .logo{height:88px}
  .stage{flex:1;min-height:0;padding:6px max(3vw,16px) 18px;overflow:hidden}
  .grid{height:100%;padding-top:0;align-items:stretch;max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}
  .left{display:flex;flex-direction:column;justify-content:center;min-height:0}
@@ -149,7 +150,8 @@ nav.thumbs{position:relative;justify-content:center;margin-top:28px}
  .bottom{position:static;padding:0;display:block;pointer-events:auto}
  .bar{width:100%;min-width:0}
  .art{align-self:center;min-height:0}
- .art figure{max-width:min(600px,calc(100dvh - 150px))}
+ .artcol{align-self:center}
+ .art figure{max-width:min(580px,calc(100dvh - 250px))}
  .panel{align-self:center;max-height:100%;overflow:auto;padding:18px 20px}
  .opts{gap:8px;padding-top:10px}
  .opt{padding:9px 8px;min-height:56px}
@@ -171,7 +173,7 @@ nav.thumbs{position:relative;justify-content:center;margin-top:28px}
 
 @media (min-width:1001px) and (min-height:600px) and (max-height:820px){
  header{padding:6px max(3vw,16px)}
- .logo{height:54px}
+ .logo{height:68px}
  .brand small{font-size:13px;margin-top:2px}
  .stage{padding-bottom:12px}
  .panel{padding:12px 16px}
@@ -214,7 +216,7 @@ nav.thumbs{position:relative;justify-content:center;margin-top:28px}
  .buy{flex-wrap:wrap}
  .add{flex-basis:100%}
  header .brand small{display:none}
- .logo{height:46px}
+ .logo{height:auto;width:100%;max-width:210px}
  .bottom{align-items:stretch;background:linear-gradient(transparent,var(--bg) 40%)}
  .thumbs{justify-content:center}
  .bar{min-width:0}
