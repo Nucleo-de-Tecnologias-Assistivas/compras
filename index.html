@@ -330,7 +330,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}};
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const REC=new Set(["CEL-4","NB-2","NB-3","IMP-2","IMP-3","ACE-3"]);
+const REC=new Set(["CEL-4","NB-2","NB-3","IMP-1","IMP-2","ACE-3"]);
 let ci=0,pick={},qty=1;
 const items=c=>P.filter(p=>p[1]===CATS[c].id);
 function show(){
