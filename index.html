@@ -245,6 +245,7 @@ th{white-space:nowrap;text-align:left;font-size:13px;letter-spacing:.06em;color:
 td{padding:10px 8px;border-bottom:1px solid #eee;vertical-align:top}
 td.r,th.r{text-align:right;white-space:nowrap}
 td a{color:#1d3f7a;font-weight:700}
+td.shops{white-space:nowrap;line-height:1.7}
 .cat-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .racts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .rb{min-height:46px;border-radius:999px;padding:0 20px;border:1px solid #ccc;background:#fff;font-weight:700}
@@ -309,7 +310,7 @@ const P=[
 ["NB-5","nb","Top de linha","Legion 5i RTX 5070","Core Ultra 7 255HX, 32 GB, SSD 1 TB",20798.89,"KaBuM!","https://www.kabum.com.br/produto/956482/notebook-lenovo-legion-5i-intel-core-ultra-7-255hx-32gb-1tb-ssd-rtx-5070-windows-11-15-1-83n20003bo-eclipse-black","Treino de modelos e jogos com gráfico alto."],
 ["NB-6","nb","Complementar","MacBook Air M5","13\", 16 GB, SSD 512 GB",13949.1,"Apple","https://www.apple.com/br/macbook-air/","Só se forem publicar apps para iPhone: o Xcode só roda em Mac."],
 ["IMP-1","imp","Básico","Bambu P1S Combo","com AMS, bivolt",7899.99,"Pichau","https://www.pichau.com.br/impressora-3d-bambu-lab-p1s-ams-combo-bivolt-area-de-impress-o-256x256x256mm-pf001-u-sa001-eu","Geração anterior da P2S: AMS sem secagem e estoque acabando.","25,6 × 25,6 × 25,6 cm"],
-["IMP-2","imp","Básico","Kobra S1 V2 Combo","Anycubic, com ACE 2 Pro",5464,"Mercado Livre (busca)","https://lista.mercadolivre.com.br/s1-v2","Seca o filamento e é bem mais barata que a P2S. Vendida por revendedores.","25 × 25 × 25 cm"],
+["IMP-2","imp","Básico","Kobra S1 V2 Combo","Anycubic, com ACE 2 Pro",5464,"Mercado Livre (busca)","https://lista.mercadolivre.com.br/anycubic-kobra-s1-v2-combo","Seca o filamento e é bem mais barata que a P2S. Vendida por revendedores.","25 × 25 × 25 cm"],
 ["IMP-3","imp","Custo-benefício","Bambu P2S Combo","com AMS 2 Pro, 110 V",9899.99,"Terabyte","https://www.terabyteshop.com.br/produto/42801/impressora-3d-bambu-lab-p2s-110v-ams-2-pro-combo-area-de-impressao-256x256x256mm-pf004-usa007-lv","O AMS 2 Pro seca o filamento enquanto imprime.","25,6 × 25,6 × 25,6 cm"],
 ["IMP-4","imp","Intermediário","Bambu X2D Combo","com AMS 2 Pro, 220 V",12389.9,"Terabyte","https://www.terabyteshop.com.br/produto/43341/impressora-3d-bambu-lab-x2d-220v-ams-2-pro-combo-area-de-impressao-256x256x260mm-pf004psa007eu","Bico duplo: suporte destacável e peça rígida + flexível na mesma impressão.","25,6 × 25,6 × 26 cm"],
 ["IMP-5","imp","Intermediário","Creality K2 Plus","Combo com CFS",9458.46,"Fast Shop","https://site.fastshop.com.br/impressora-3d-creality-k2-plus-combo-1202080024-185997/p","Área grande para órteses de membro inferior. Vendida por parceiro da Fast Shop.","35 × 35 × 35 cm"],
@@ -330,6 +331,19 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}};
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+const Q={"CEL-1":"samsung galaxy a07","CEL-2":"motorola moto g35","CEL-3":"samsung galaxy a17 4g","CEL-4":"samsung galaxy a17 5g","CEL-5":"samsung galaxy a37","CEL-6":"samsung galaxy a57","CEL-7":"xiaomi redmi note 15 pro","CEL-8":"samsung galaxy s26","CEL-9":"xiaomi poco x8 pro","CEL-10":"samsung galaxy s26 ultra",
+"NB-1":"lenovo ideapad slim 3 ryzen 7 7735hs","NB-2":"acer nitro v15 anv15-41-r2gt","NB-3":"lenovo loq rtx 5050","NB-4":"lenovo legion 5i rtx 5060","NB-5":"lenovo legion 5i rtx 5070","NB-6":"macbook air m5",
+"IMP-1":"bambu lab p1s combo","IMP-2":"anycubic kobra s1 combo","IMP-3":"bambu lab p2s combo","IMP-4":"bambu lab x2d combo","IMP-5":"creality k2 plus combo","IMP-6":"anycubic kobra s1 max combo","IMP-7":"bambu lab h2s combo","IMP-8":"bambu lab h2d",
+"ACE-1":"intelbras fr 221v","ACE-2":"control id idtouch","ACE-3":"intelbras fr 331","ACE-4":"control id idface","ACE-5":"intelbras ss 3532 mf w","ACE-6":"intelbras ss 3542 mf w","ACE-7":"control id idface max"};
+const SHOP={
+ "Amazon":q=>"https://www.amazon.com.br/s?k="+encodeURIComponent(q).replace(/%20/g,"+"),
+ "Magazine Luiza":q=>"https://www.magazineluiza.com.br/busca/"+encodeURIComponent(q).replace(/%20/g,"+")+"/",
+ "KaBuM!":q=>"https://www.kabum.com.br/busca/"+q.trim().replace(/\s+/g,"-"),
+ "Mercado Livre":q=>"https://lista.mercadolivre.com.br/"+q.trim().replace(/\s+/g,"-")};
+const SHOPS={cel:["Amazon","Magazine Luiza","KaBuM!"],nb:["Amazon","Magazine Luiza","KaBuM!"],imp:["Amazon","Mercado Livre","KaBuM!"],ace:["Amazon","Mercado Livre","KaBuM!"]};
+function links(p){const first=p[6].replace(" (busca)","");const out=[{n:first,u:p[7],main:true}];
+ for(const st of SHOPS[p[1]]){if(out.length>=3)break;if(st===first)continue;out.push({n:st,u:SHOP[st](Q[p[0]]||p[3]),main:false})}return out}
+const linkHTML=(p,sep)=>links(p).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener"${l.main?"":` title="Busca por ${esc(Q[p[0]]||p[3])} na ${esc(l.n)}"`}>${esc(l.n)} ↗</a>`).join(sep);
 const REC=new Set(["CEL-4","NB-2","NB-3","IMP-1","IMP-2","ACE-3"]);
 let ci=0,pick={},qty=1;
 const items=c=>P.filter(p=>p[1]===CATS[c].id);
@@ -351,7 +365,7 @@ function drawOpts(){
  const c=CATS[ci],list=items(ci),p=P.find(x=>x[0]===pick[c.id]);
  $("opts").innerHTML=list.map(x=>`<button class="opt${REC.has(x[0])?" has-rec":""}" data-id="${esc(x[0])}" aria-pressed="${x[0]===p[0]}">${REC.has(x[0])?'<span class="rec">★ RECOMENDADO</span>':""}${sel[x[0]]?`<span class="n">${sel[x[0]]}</span>`:""}<strong>${esc(x[3])}</strong><small><span class="pr">${esc(brl(x[5]))}</span><span class="fx">${esc(x[2])}</span></small></button>`).join("");
  $("badge").hidden=!REC.has(p[0]);
- $("info").innerHTML=`<b>${esc(p[0])} · ${esc(p[3])}</b> — ${esc(p[4])}${p[9]?`<br><b>Área de impressão:</b> ${esc(p[9])}`:""}<br>${esc(p[8])}<br><a href="${esc(p[7])}" target="_blank" rel="noopener">Ver na ${esc(p[6])} ↗</a>`;
+ $("info").innerHTML=`<b>${esc(p[0])} · ${esc(p[3])}</b> — ${esc(p[4])}${p[9]?`<br><b>Área de impressão:</b> ${esc(p[9])}`:""}<br>${esc(p[8])}<br><span class="buyat"><b>Onde comprar:</b> ${linkHTML(p," · ")}</span>`;
  drawArt(p);
  $("qty").textContent=qty;
  $("addLbl").textContent=sel[p[0]]?(sel[p[0]]===qty?"Na lista ✓":"Atualizar"):"Adicionar";
@@ -378,7 +392,7 @@ function report(){
  $("repCount").textContent=n?`${n} ${n>1?"itens":"item"} escolhido${n>1?"s":""}`:"Nenhum item escolhido";
  $("repTotal").textContent=brl(t);
  $("repSums").innerHTML=CATS.map(c=>{const s=ch.filter(p=>p[1]===c.id).reduce((a,p)=>a+p[5]*sel[p[0]],0);return`<div style="background:${c.soft}"><small>${esc(c.t)}</small><b>${esc(brl(s))}</b></div>`}).join("");
- $("repRows").innerHTML=ch.length?ch.map(p=>{const c=CATS.find(x=>x.id===p[1]);return`<tr><td data-l="Item"><span class="cat-dot" style="background:${c.deep}"></span>${esc(p[0])}</td><td data-l="Modelo"><b>${esc(p[3])}</b><br><span style="color:#4a5468">${esc(p[4])}</span></td><td class="r q" data-l="Qtd."><span class="qs"><button class="qb" data-id="${esc(p[0])}" data-d="-1" aria-label="Diminuir quantidade de ${esc(p[3])}"${sel[p[0]]<=1?" disabled":""}>−</button><span class="qn">${sel[p[0]]}</span><button class="qb" data-id="${esc(p[0])}" data-d="1" aria-label="Aumentar quantidade de ${esc(p[3])}"${sel[p[0]]>=99?" disabled":""}>+</button></span></td><td class="r" data-l="Unitário">${esc(brl(p[5]))}</td><td class="r" data-l="Subtotal"><b>${esc(brl(p[5]*sel[p[0]]))}</b></td><td data-l="Onde comprar"><a href="${esc(p[7])}" target="_blank" rel="noopener">${esc(p[6])} ↗</a></td><td class="del"><button class="rm" data-rm="${esc(p[0])}" aria-label="Remover ${esc(p[3])}" title="Remover"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></td></tr>`}).join(""):`<tr><td colspan="7" class="none">Escolha os modelos e clique em Adicionar.</td></tr>`;
+ $("repRows").innerHTML=ch.length?ch.map(p=>{const c=CATS.find(x=>x.id===p[1]);return`<tr><td data-l="Item"><span class="cat-dot" style="background:${c.deep}"></span>${esc(p[0])}</td><td data-l="Modelo"><b>${esc(p[3])}</b><br><span style="color:#4a5468">${esc(p[4])}</span></td><td class="r q" data-l="Qtd."><span class="qs"><button class="qb" data-id="${esc(p[0])}" data-d="-1" aria-label="Diminuir quantidade de ${esc(p[3])}"${sel[p[0]]<=1?" disabled":""}>−</button><span class="qn">${sel[p[0]]}</span><button class="qb" data-id="${esc(p[0])}" data-d="1" aria-label="Aumentar quantidade de ${esc(p[3])}"${sel[p[0]]>=99?" disabled":""}>+</button></span></td><td class="r" data-l="Unitário">${esc(brl(p[5]))}</td><td class="r" data-l="Subtotal"><b>${esc(brl(p[5]*sel[p[0]]))}</b></td><td data-l="Onde comprar" class="shops">${linkHTML(p,"<br>")}</td><td class="del"><button class="rm" data-rm="${esc(p[0])}" aria-label="Remover ${esc(p[3])}" title="Remover"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></td></tr>`}).join(""):`<tr><td colspan="7" class="none">Escolha os modelos e clique em Adicionar.</td></tr>`;
  const d=$("report");if(!d.open){try{d.showModal()}catch(e){d.setAttribute("open","")}}
 }
 document.addEventListener("click",e=>{
@@ -397,7 +411,7 @@ $("clearRep").onclick=()=>{sel={};save();report();drawOpts()};
 $("printRep").onclick=()=>{try{window.print()}catch(e){$("repMsg").textContent="A impressão não está disponível nesta visualização. Abra pelo link do GitHub para imprimir."}};
 $("copyRep").onclick=async()=>{
  const{ch,t}=totals();
- const txt=["Relatório de compras — Núcleo de Tecnologias Assistivas","Preços de referência de 15/12/2026",""].concat(ch.map(p=>`${p[0]} | ${p[3]} (${p[4]}) | ${sel[p[0]]} × ${brl(p[5])} = ${brl(p[5]*sel[p[0]])}\n   ${p[7]}`),["",`TOTAL: ${brl(t)}`]).join("\n");
+ const txt=["Relatório de compras — Núcleo de Tecnologias Assistivas","Preços de referência de 15/12/2026",""].concat(ch.map(p=>`${p[0]} | ${p[3]} (${p[4]}) | ${sel[p[0]]} × ${brl(p[5])} = ${brl(p[5]*sel[p[0]])}\n${links(p).map(l=>`   ${l.n}: ${l.u}`).join("\n")}`),["",`TOTAL: ${brl(t)}`]).join("\n");
  try{await navigator.clipboard.writeText(txt);$("repMsg").textContent="Relatório copiado. Cole no e-mail ou num documento."}catch(err){$("repMsg").textContent="Não foi possível copiar automaticamente neste navegador."}
 };
 document.addEventListener("keydown",e=>{if($("report").open)return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
