@@ -23,12 +23,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--deep);outline-offse
 <style>
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid rgba(0,0,0,.08);position:relative;z-index:2}
 .brand{font-weight:800;line-height:1.15}
-.brand small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:14px;margin-top:4px}
+.logo{display:block;height:44px;width:auto}
+.rlogo{display:block;height:52px;width:auto;margin-bottom:14px}
 .pill{flex:none;background:var(--dark);color:#fff;border:0;border-radius:999px;padding:8px 10px 8px 16px;font-weight:800;display:flex;align-items:center;gap:10px;min-height:44px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .pill b{background:#fff;color:var(--dark);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px;padding:0 6px}
 </style>
 <header>
- <div class="brand">Núcleo de Tecnologias Assistivas<small>Lista de compras · preços de dez/2026</small></div>
+ <div class="brand"><img class="logo" src="logo.svg" alt="NTA – Núcleo de Tecnologia Assistiva"><small>Lista de compras · preços de dez/2026</small></div>
  <button class="pill" id="topBtn">Relatório <b id="count">0</b></button>
 </header>
 
@@ -126,6 +128,7 @@ nav.thumbs{position:relative;justify-content:center;margin-top:28px}
  .buy{flex-wrap:wrap}
  .add{flex-basis:100%}
  header .brand small{display:none}
+ .logo{height:30px}
  .bottom{align-items:stretch;background:linear-gradient(transparent,var(--bg) 40%)}
  .thumbs{justify-content:center}
  .bar{min-width:0}
@@ -172,7 +175,7 @@ td:first-child{white-space:nowrap}
 <dialog id="report" aria-labelledby="repTitle">
  <div class="rep">
   <div class="rh">
-   <div><h2 id="repTitle">Relatório de compras</h2><p>Núcleo de Tecnologias Assistivas · preços de referência coletados em 15/12/2026</p></div>
+   <div><img class="rlogo" src="logo.svg" alt="NTA – Núcleo de Tecnologia Assistiva"><h2 id="repTitle">Relatório de compras</h2><p>Preços de referência coletados em 15/12/2026</p></div>
    <button class="close" id="closeRep" aria-label="Fechar">×</button>
   </div>
   <div class="grand"><span id="repCount"></span><strong id="repTotal"></strong></div>
