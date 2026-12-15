@@ -244,11 +244,12 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}};
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+const REC=new Set(["CEL-4","NB-2","NB-3","IMP-2","IMP-3","ACE-3"]);
 let ci=0,pick={},qty=1;
 const items=c=>P.filter(p=>p[1]===CATS[c].id);
 function show(){
  const c=CATS[ci],list=items(ci);
- if(!pick[c.id])pick[c.id]=(list.find(p=>p[2]==="Custo-benefício")||list[0])[0];
+ if(!pick[c.id])pick[c.id]=(list.find(p=>REC.has(p[0]))||list[0])[0];
  const r=document.documentElement.style;
  r.setProperty("--bg",c.bg);r.setProperty("--soft",c.soft);r.setProperty("--deep",c.deep);r.setProperty("--word",c.wd);
  $("word").textContent=c.word;$("word").style.setProperty("--len",c.word.length);
@@ -263,8 +264,8 @@ function show(){
 }
 function drawOpts(){
  const c=CATS[ci],list=items(ci),p=P.find(x=>x[0]===pick[c.id]);
- $("opts").innerHTML=list.map(x=>`<button class="opt${x[2]==="Custo-benefício"?" has-rec":""}" data-id="${esc(x[0])}" aria-pressed="${x[0]===p[0]}">${x[2]==="Custo-benefício"?'<span class="rec">★ RECOMENDADO</span>':""}${sel[x[0]]?`<span class="n">${sel[x[0]]}</span>`:""}<strong>${esc(x[3])}</strong><small>${esc(brl(x[5]))}</small><small>${esc(x[2])}</small></button>`).join("");
- $("badge").style.visibility=p[2]==="Custo-benefício"?"visible":"hidden";
+ $("opts").innerHTML=list.map(x=>`<button class="opt${REC.has(x[0])?" has-rec":""}" data-id="${esc(x[0])}" aria-pressed="${x[0]===p[0]}">${REC.has(x[0])?'<span class="rec">★ RECOMENDADO</span>':""}${sel[x[0]]?`<span class="n">${sel[x[0]]}</span>`:""}<strong>${esc(x[3])}</strong><small>${esc(brl(x[5]))}</small><small>${esc(x[2])}</small></button>`).join("");
+ $("badge").style.visibility=REC.has(p[0])?"visible":"hidden";
  $("info").innerHTML=`<b>${esc(p[0])} · ${esc(p[3])}</b> — ${esc(p[4])}${p[9]?`<br><b>Área de impressão:</b> ${esc(p[9])}`:""}<br>${esc(p[8])}<br><a href="${esc(p[7])}" target="_blank" rel="noopener">Ver na ${esc(p[6])} ↗</a>`;
  drawArt(p);
  $("qty").textContent=qty;
