@@ -344,7 +344,7 @@ const SHOPS={cel:["Amazon","Magazine Luiza","KaBuM!"],nb:["Amazon","Magazine Lui
 function links(p){const first=p[6].replace(" (busca)","");const out=[{n:first,u:p[7],main:true}];
  for(const st of SHOPS[p[1]]){if(out.length>=3)break;if(st===first)continue;out.push({n:st,u:SHOP[st](Q[p[0]]||p[3]),main:false})}return out}
 const linkHTML=(p,sep)=>links(p).map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener"${l.main?"":` title="Busca por ${esc(Q[p[0]]||p[3])} na ${esc(l.n)}"`}>${esc(l.n)} ↗</a>`).join(sep);
-const REC=new Set(["CEL-4","NB-2","NB-3","IMP-1","IMP-2","ACE-3"]);
+const REC=new Set(["CEL-4","NB-2","NB-3","IMP-2","IMP-3","ACE-3"]);
 let ci=0,pick={},qty=1;
 const items=c=>P.filter(p=>p[1]===CATS[c].id);
 function show(){
