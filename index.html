@@ -164,7 +164,9 @@ td a{color:#1d3f7a;font-weight:700}
 .msg{color:var(--mute);font-size:14px;margin:10px 0 0}
 .none{color:var(--mute);padding:20px 0}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #eee}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
-@media print{body>*:not(dialog){display:none!important}dialog{position:static;box-shadow:none;width:100%;max-height:none}.racts,.close{display:none}}
+td:first-child{white-space:nowrap}
+@page{size:A4;margin:12mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff!important}body>*:not(dialog){display:none!important}dialog{position:static;inset:auto;margin:0;box-shadow:none;border-radius:0;width:100%;max-width:none;max-height:none;overflow:visible;background:#fff}dialog::backdrop{display:none}.rep{padding:0}.racts,.close{display:none}.scroll{overflow:visible}.grand{margin:12px 0}.rh h2{font-size:30px}table{font-size:12.5px}th{font-size:11px}td{padding:8px 6px}tr{break-inside:avoid;page-break-inside:avoid}thead{display:table-header-group}.stack thead{display:table-header-group}.stack tr{display:table-row}.stack td{display:table-cell;padding:8px 6px;border-bottom:1px solid #eee}.stack td::before{content:none}td a::after{content:""}.msg{font-size:11px}}
 </style>
 <dialog id="report" aria-labelledby="repTitle">
  <div class="rep">
