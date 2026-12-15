@@ -45,7 +45,8 @@ h1{font:italic 700 clamp(40px,4.4vw,68px)/1.02 Fraunces,serif;overflow-wrap:brea
 .tag{border:1px solid rgba(0,0,0,.18);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.06em}
 .art{display:grid;place-items:center;gap:8px}
 .art svg{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 30px 30px rgba(0,0,0,.18))}
-.art figure{margin:0;width:100%;max-width:480px;aspect-ratio:1;border-radius:32px;background:#fff;display:grid;place-items:center;padding:28px;box-shadow:0 30px 50px rgba(0,0,0,.16)}
+.art figure{animation:fade .25s ease;margin:0;width:100%;max-width:480px;aspect-ratio:1;border-radius:32px;background:#fff;display:grid;place-items:center;padding:28px;box-shadow:0 30px 50px rgba(0,0,0,.16)}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
 .art img{max-width:100%;max-height:100%;object-fit:contain}
 .art figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
 </style>
@@ -259,14 +260,15 @@ function drawOpts(){
  $("addLbl").textContent=sel[p[0]]?(sel[p[0]]===qty?"Na lista ✓":"Atualizar"):"Adicionar";
  $("addVal").textContent=brl(p[5]*qty);
 }
-function drawArt(p){
+const IMG={};
+for(const p of P){const im=new Image();im.alt=p[3];im.dataset.ok="";im.onload=()=>{im.dataset.ok="1";if($("art").dataset.id===p[0])drawArt(p,true)};im.onerror=()=>{im.dataset.ok="0";if($("art").dataset.id===p[0])drawArt(p,true)};im.src="fotos/"+p[0]+".jpg";IMG[p[0]]=im}
+function drawArt(p,force){
  const a=$("art"),c=CATS[ci];
- if(a.dataset.id===p[0])return;a.dataset.id=p[0];
- const img=new Image();img.alt=p[3];
- img.onload=()=>{if(a.dataset.id!==p[0])return;a.innerHTML="";const f=document.createElement("figure");f.appendChild(img);a.appendChild(f);const cap=document.createElement("div");cap.className="cap";a.appendChild(cap)};
- img.onerror=()=>{if(a.dataset.id===p[0])a.innerHTML=ART[c.id]};
- a.innerHTML=ART[c.id];
- img.src="fotos/"+p[0]+".jpg";
+ if(a.dataset.id===p[0]&&!force)return;a.dataset.id=p[0];
+ const im=IMG[p[0]];
+ if(im.dataset.ok==="1"){a.innerHTML="";const f=document.createElement("figure");f.appendChild(im);a.appendChild(f)}
+ else if(im.dataset.ok==="0"){a.innerHTML=ART[c.id]}
+ else if(!a.firstChild){a.innerHTML=ART[c.id]}
 }
 function totals(){
  const ch=P.filter(p=>sel[p[0]]>0),n=ch.reduce((s,p)=>s+sel[p[0]],0),t=ch.reduce((s,p)=>s+p[5]*sel[p[0]],0);
